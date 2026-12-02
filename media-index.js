@@ -132,7 +132,7 @@ window.PLCMedia = {
     "ch-072-glass": "media/cg/ch-072-glass.webp",
     "ch-072": "media/cg/ch-072.webp",
     "ch-073": "media/cg/ch-073.webp",
-    "ch-074": "media/cg/ch-074.webp",
+    "ch-074": "media/cg/ch-074.webp?rev=473632a0cf63",
     "ch-075": "media/cg/ch-075.webp",
     "ch-076": "media/cg/ch-076.webp",
     "ch-077": "media/cg/ch-077.webp",
