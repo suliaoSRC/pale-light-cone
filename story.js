@@ -58,6 +58,28 @@
     };
   }
 
+  function cleanSave(data, save) {
+    if (typeof save?.chapter !== "string" || !Object.hasOwn(data.nodes, save.chapter) ||
+        !Number.isInteger(save.scene) || !Number.isInteger(save.beat)) return null;
+    const scene = data.nodes[save.chapter].scenes[save.scene];
+    if (!scene || save.beat < -1 || save.beat > scene.beats.length ||
+        !["reading", "choice", "ending"].includes(save.type)) return null;
+    if (save.type === "choice" && (save.beat !== scene.beats.length ||
+        (!scene.choices && !(save.scene === data.nodes[save.chapter].scenes.length - 1 && evidence[save.chapter])))) return null;
+    const state = fresh(save.chapter);
+    for (const key of ["scene", "beat", "type"]) state[key] = save[key];
+    for (const key of ["sceneImage", "background", "speaker"]) {
+      if (typeof save[key] === "string" && /^[a-zA-Z0-9_-]{1,80}$/.test(save[key])) state[key] = save[key];
+    }
+    for (const [key, max] of Object.entries(limits)) {
+      if (Number.isFinite(save.flags?.[key])) state.flags[key] = Math.max(0, Math.min(max, save.flags[key]));
+    }
+    for (const key of ["council", "councilEvidence"]) {
+      if (save.flags?.[key] === true) state.flags[key] = true;
+    }
+    return state;
+  }
+
   class Story {
     constructor(data, production, archive) {
       this.data = data;
@@ -119,11 +141,9 @@
     }
 
     restore(save) {
-      const chapter = this.data.nodes[save?.chapter];
-      const scene = chapter?.scenes?.[save?.scene];
-      if (!scene || !Number.isInteger(save.beat) || save.beat < -1 ||
-          save.beat > scene.beats.length || !["reading", "choice", "ending"].includes(save.type)) return false;
-      this.state = { ...fresh(save.chapter), ...save };
+      const state = cleanSave(this.data, save);
+      if (!state) return false;
+      this.state = state;
       this.undo.length = 0;
       return true;
     }
@@ -199,5 +219,5 @@
     }
   }
 
-  globalThis.PLCStory = { Story, canBroadcast, availableKeys };
+  globalThis.PLCStory = { Story, canBroadcast, availableKeys, cleanSave };
 })();

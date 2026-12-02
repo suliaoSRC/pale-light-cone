@@ -4,31 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080f1b">
+  <meta name="plc-version" content="1.1.0">
   <meta name="description" content="在封存四年的寒潮九号站，一具死去不足三日的遗体打破了沉默。">
   <title>苍白光锥</title>
-  <link rel="stylesheet" href="player.css">
+  <link rel="stylesheet" href="player.css?v=1.1.0">
   <script src="script_data.js" defer></script>
   <script src="media-index.js" defer></script>
   <script src="art-direction.js" defer></script>
   <script src="voice-attribution.js" defer></script>
   <script src="production.js" defer></script>
-  <script src="story.js" defer></script>
-  <script src="player.js" defer></script>
+  <script src="story.js?v=1.1.0" defer></script>
+  <script src="progress.js?v=1.1.0" defer></script>
+  <script src="player.js?v=1.1.0" defer></script>
 </head>
 <body>
   <main id="game">
     <section id="title" aria-label="标题画面">
       <div id="title-image" class="image" aria-hidden="true"></div>
+      <header class="title-header">
+        <span class="wordmark"><i aria-hidden="true"></i> PALE LIGHT CONE</span>
+        <button type="button" class="open-settings ghost">设置</button>
+      </header>
       <div class="title-inner">
-        <p class="title-en">PALE LIGHT CONE</p>
         <h1>苍白光锥</h1>
         <p class="synopsis">封存四年的观测站里，发现了一具死亡不足三日的遗体。</p>
         <nav class="title-nav" aria-label="游戏菜单">
-          <button id="start" class="primary">开始调查</button>
-          <button id="continue" hidden>继续调查</button>
-          <button id="side">夏未央外传</button>
-          <button id="title-gallery">鉴赏</button>
-          <button class="open-settings">设置</button>
+          <button id="continue" class="primary start-action" hidden>继续调查 <span aria-hidden="true">→</span></button>
+          <button id="start" class="primary start-action">开始调查 <span aria-hidden="true">→</span></button>
+          <p id="title-progress" hidden></p>
+          <div class="title-links">
+            <button id="title-saves">存读档</button>
+            <button id="title-gallery">调查档案</button>
+            <button id="side">夏未央外传</button>
+          </div>
         </nav>
       </div>
     </section>
@@ -36,22 +44,30 @@
     <section id="play" aria-label="故事" hidden>
       <div id="scene" class="image" aria-hidden="true"></div>
       <div id="scene-shade" aria-hidden="true"></div>
+      <div id="scene-effect" aria-hidden="true"></div>
       <img id="actor" alt="" hidden>
       <header class="hud">
         <div class="hud-text">
           <p id="chapter-title"></p>
           <p id="scene-title"></p>
         </div>
-        <button id="main-menu">菜单</button>
+        <div class="hud-actions">
+          <button id="hide-interface" class="ghost" title="隐藏界面（H）">纯画面</button>
+          <button id="main-menu" class="ghost">菜单</button>
+        </div>
       </header>
 
       <div id="stage-input" aria-hidden="true"></div>
+      <button id="show-interface" class="ghost" hidden>恢复界面</button>
 
       <div class="bottom">
         <article class="reader" id="reader">
-          <div id="speaker"></div>
-          <div id="text" aria-live="polite"></div>
-          <button id="next" class="next primary">继续</button>
+          <header class="speaker-row">
+            <img id="speaker-portrait" alt="" hidden>
+            <div id="speaker"></div>
+          </header>
+          <div id="text" aria-live="polite" tabindex="0"></div>
+          <button id="next" class="next" aria-label="继续">继续 <span aria-hidden="true">↘</span></button>
         </article>
         <nav class="controls" aria-label="阅读操作">
           <button id="back">回退</button>
@@ -59,12 +75,14 @@
           <button id="replay" disabled>重听</button>
           <button id="auto" aria-pressed="false">自动</button>
           <button id="skip" aria-pressed="false">已读快进</button>
+          <button id="quick-save" title="快速保存（F5）">快存</button>
+          <button id="quick-load" title="快速读取（F9）">快读</button>
           <button id="slots">存读档</button>
           <button class="open-settings">设置</button>
         </nav>
       </div>
     </section>
-    <dialog id="panel">
+    <dialog id="panel" aria-labelledby="panel-title">
       <header>
         <h2 id="panel-title"></h2><button id="close-panel" aria-label="关闭窗口">关闭</button>
       </header>
