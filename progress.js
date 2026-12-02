@@ -3,7 +3,7 @@
 
   const data = window.PALE_LIGHT_CONE_DATA;
   const media = window.PLCMedia;
-  const voices = new Set(Object.values(media.voice));
+  const voices = new Map(Object.values(media.voice).map(src => [src.split("?", 1)[0], src]));
   const limits = new Map(data.order.flatMap(id =>
     data.nodes[id].scenes.map(scene => [scene.scene_id, scene.beats.length])));
   const storagePrefix = "plc-anime-";
@@ -51,7 +51,7 @@
     const history = Array.isArray(value.history) ? value.history.slice(-70).filter(row => typeof row?.text === "string").map(row => ({
       who: typeof row.who === "string" ? row.who.slice(0, 120) : "",
       text: row.text.slice(0, 12000),
-      clip: voices.has(row.clip) ? row.clip : ""
+      clip: typeof row.clip === "string" ? voices.get(row.clip.split("?", 1)[0]) || "" : ""
     })) : [];
     return { state, history, savedAt: Number.isFinite(value.savedAt) ? value.savedAt : null };
   }

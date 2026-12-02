@@ -66,7 +66,10 @@ window.PLCVoiceAttribution = {
     "ch-017_sc01_37": "闸门只能撑住一瞬。",
     "ch-017_sc01_39": "错过那一瞬，我们就真要被困死在这里了。",
     "ch-017_sc01_44": "他比谁都怕外环管道出事，把《信天翁号》也拖进去。栖迟，知微——能不能让他先听见咱们还活着？只要他侧过身，就有机会。",
-    "ch-076_sc03_09": "三秒后进入最佳脱离象限。先摆脱右侧的牵拉，再把微囊和人隔开——绝不能碰到里头的起爆芯！"
+    "ch-076_sc03_09": "三秒后进入最佳脱离象限。先摆脱右侧的牵拉，再把微囊和人隔开——绝不能碰到里头的起爆芯！",
+    "ch-057_sc03_03": "好家伙！我就知道顾长风当年脱下白昼勘验署的制服，挤进自由环财团没这么简单！两千二百八十六年一月，他刚坐稳安保主管的位置，第一桩差事就是替白霜局压下第九摆七名年轻人的遇难内情，还想拿钱堵住家属的嘴！",
+    "ch-085_sc02_00": "三成配额，还要独占专利？做梦！",
+    "normal-end-01_sc04_10": "《灰霜配给协定》？！少拿大局来算这笔账！你签字保住了内环的暖气，就把泰坦玄冰港四千五百万人、独臂守钟的老莫，还有外环所有人，一笔划成连通知都收不到的冷冰冰的数字！沈聿，你这笔账跟严崇山、霍启明有什么分别！"
   },
   "soundEffects": {
     "ch-024_sc02_07": "glass_knock",
@@ -74,9 +77,9 @@ window.PLCVoiceAttribution = {
     "ch-017_sc01_52": "metal_knock",
     "ch-017_sc01_61": "door_impact"
   },
-  "voiceFallbacks": {
-    "ch-057_sc03_03": "Microsoft Yaoyao (zh-CN, Windows OneCore)",
-    "ch-085_sc02_00": "Microsoft Yaoyao (zh-CN, Windows OneCore)",
-    "normal-end-01_sc04_10": "Microsoft Yaoyao (zh-CN, Windows OneCore)"
+  "voiceRevisions": {
+    "ch-057_sc03_03": "MiniMax female-shaonv",
+    "ch-085_sc02_00": "MiniMax female-shaonv",
+    "normal-end-01_sc04_10": "MiniMax female-shaonv"
   }
 };
